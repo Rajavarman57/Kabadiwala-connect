@@ -138,8 +138,8 @@ System capabilities are grouped into eight modules corresponding to the build pl
 
 ### 4.4 Operating Environment
 - **Client Environment:** Modern web browsers on Android smartphones (Chrome for Android) and desktop operating systems (Chrome, Edge, or Firefox on Windows, macOS, or Linux).
-- **Server Environment:** Node.js (LTS release) running an Express-style HTTP application server on localhost or a free-tier hosting environment.
-- **Database Environment:** Embedded SQLite relational database stored locally as a single file, requiring zero external database server installation.
+- **Server Environment:** Node.js 22.5 or later running an Express HTTP application server on localhost or a free-tier hosting environment.
+- **Database Environment:** Embedded SQLite relational database accessed via Node.js built-in `node:sqlite` (`DatabaseSync`), stored locally as a single file with zero external database server installation.
 
 ### 4.5 Design and Implementation Constraints
 1. **Timeline:** Complete design, implementation, testing, and documentation must fit within a strict 3-week (21-day) academic build cycle.
@@ -549,7 +549,7 @@ The Kabadiwala Connect prototype shall be accepted for final university evaluati
 
 | Risk ID | Category | Risk Description | Likelihood | Impact | Mitigation |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **RSK-01** | Technical | Native SQLite bindings (e.g., `better-sqlite3`) fail to compile on Windows due to missing C++ build tools. | Medium | High | Prefer pure-JS or prebuilt-binary SQLite packages, or verify Node.js LTS compatibility on Day 1 of M3. |
+| **RSK-01** | Technical | Built-in `node:sqlite` (`DatabaseSync`) is unavailable on older Node.js runtimes (< 22.5), causing startup failure. | Low | High | Require Node.js 22.5 or later in `package.json` (`engines.node`) and verify the runtime version during setup. |
 | **RSK-02** | Schedule | The two-student development team falls behind the 21-day schedule due to UI polishing or scope creep. | Medium | High | Strictly defer all `Out of Scope` items and prioritize `Must` requirements before `Should` features. |
 | **RSK-03** | Data Quality | Seeded demonstration data lacks realistic ward or material distributions, weakening dashboard analytics. | Low | Medium | Create a structured seed script covering multiple wards, 6 materials, and multi-month historical transactions. |
 | **RSK-04** | User Adoption | Low-literacy collectors find web forms confusing or slow during doorstep pickups. | Medium | Medium | Enforce large tap targets, plain labels, and a 3-input pickup workflow (`NFR-07`). |

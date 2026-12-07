@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Kabadiwala Connect</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      padding: 24px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+    input, button {
+      width: 100%;
+      min-height: 44px;
+      font-size: 16px;
+      padding: 8px 12px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 16px;
+      cursor: pointer;
+    }
+    #error-message {
+      margin-top: 12px;
+      color: #b91c1c;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Kabadiwala Connect Login</h1>
+  <form id="login-form">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username" required>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+    <button type="submit">Log In</button>
+    <div id="error-message" role="alert"></div>
+  </form>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const errorEl = document.getElementById('error-message');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorEl.textContent = '';
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+
+        if (response.ok) {
+          window.location.href = '/';
+          return;
+        }
+
+        const data = await response.json().catch(() => ({}));
+        errorEl.textContent = data.error || 'Login failed. Please try again.';
+      } catch (err) {
+        errorEl.textContent = 'Network error. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "kabadiwala-connect",
+  "version": "1.0.0",
+  "description": "Kabadiwala Connect - Formalizing informal dry recyclable collection with transparent pricing and chain-of-custody verification",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/auth.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1",
+    "express-session": "^1.18.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}
